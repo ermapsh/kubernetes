@@ -891,4 +891,55 @@ kubectl delete namespace prod
 | `kubectl get pods -n <name>` | Get Pods in a namespace |
 | `kubectl get all -n <name>` | Get common resources in a namespace |
 | `kubectl get pods -A` | Get Pods across all namespaces |
-| `kubectl
+
+
+---
+
+# 19. Kubernetes Services – Next Learning Step
+
+The next topic is **Kubernetes Services**. Services provide a stable network endpoint for Pods, even when Pods are recreated and their IP addresses change.
+
+Continue with the separate guide in this repository:
+
+➡️ **[Kubernetes Services – ClusterIP, NodePort & LoadBalancer](./Kubernetes-Services.md)**
+
+### Step-by-step learning path
+
+Follow the guide in this order:
+
+1. **Understand why Services are needed**
+   - Learn why Pod IP addresses are not stable.
+   - Understand how a Service selects Pods using labels and selectors.
+
+2. **ClusterIP**
+   - Create a Deployment with multiple Nginx replicas.
+   - Create a ClusterIP Service.
+   - Test access from another Pod inside the cluster.
+
+3. **NodePort**
+   - Expose the same application through a NodePort Service.
+   - Find the Minikube node IP.
+   - Access the application from your host machine.
+
+4. **LoadBalancer**
+   - Create a LoadBalancer Service.
+   - Run `minikube tunnel` and inspect the external IP.
+   - Understand the difference between local Minikube behavior and a cloud-provisioned load balancer.
+
+5. **Compare and troubleshoot**
+   - Compare ClusterIP, NodePort, and LoadBalancer.
+   - Inspect Services, selectors, endpoints, and EndpointSlices.
+   - Troubleshoot a Service that has no endpoints.
+
+### Service-related commands to practice
+
+```bash
+kubectl get services
+kubectl get svc
+kubectl describe service <SERVICE_NAME>
+kubectl get endpoints <SERVICE_NAME>
+kubectl get endpointslices
+kubectl get pods --show-labels
+```
+
+**Recommended order:** Complete ClusterIP first, then NodePort, and finally LoadBalancer. Make sure you understand `port`, `targetPort`, and `nodePort` before moving on.
