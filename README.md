@@ -901,7 +901,7 @@ The next topic is **Kubernetes Services**. Services provide a stable network end
 
 Continue with the separate guide in this repository:
 
-➡️ **[Kubernetes Services – ClusterIP, NodePort & LoadBalancer](./Kubernetes-Services.md)**
+➡️ **[Kubernetes Services – ClusterIP, NodePort & LoadBalancer](./services.md)**
 
 ### Step-by-step learning path
 
