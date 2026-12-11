@@ -24,4 +24,14 @@ spec:
               memory: "128Mi"
               cpu: "1000m"
           ports:
-            - containerPort: 80
+          - containerPort: 80
+          volumeMounts:  
+          - mountPath: /data
+            name: data
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: mypvc
+
+
+
